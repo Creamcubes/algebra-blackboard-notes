@@ -12562,49 +12562,113 @@
     "blocks": [
       {
         "type": "text",
-        "text": "The following properties explain how intersection and sum behave under containment."
+        "text": "Let W, V one and V two be subspaces of V. We will prove the two properties left to the reader."
       },
       {
         "type": "statement",
-        "text": "Property 1. A subspace contained in both V one and V two is contained in their intersection. A subspace containing both V one and V two contains their sum."
+        "text": "Property 1. If W is contained in both V one and V two, then W is contained in their intersection. If W contains both V one and V two, then W contains their sum."
       },
       {
         "type": "math",
         "text": "",
-        "latex": "W\\subseteq V_1,\\ W\\subseteq V_2\\Longrightarrow W\\subseteq V_1\\cap V_2,\\qquad W\\supseteq V_1,\\ W\\supseteq V_2\\Longrightarrow W\\supseteq V_1+V_2."
-      },
-      {
-        "type": "heading",
-        "text": "Proof"
-      },
-      {
-        "type": "text",
-        "text": "In the first assertion, each vector of W belongs to both subspaces, hence to the intersection. In the second assertion, each summand of alpha one plus alpha two belongs to W. Since W is closed under addition, their sum belongs to W."
-      },
-      {
-        "type": "statement",
-        "text": "Property 2. For two subspaces, the following conditions are equivalent: V one is contained in V two; their intersection equals V one; their sum equals V two."
-      },
-      {
-        "type": "math",
-        "text": "",
-        "latex": "V_1\\subseteq V_2\\quad\\Longleftrightarrow\\quad V_1\\cap V_2=V_1\\quad\\Longleftrightarrow\\quad V_1+V_2=V_2."
-      },
-      {
-        "type": "heading",
-        "text": "Proof"
-      },
-      {
-        "type": "text",
-        "text": "Assume V one is contained in V two. A vector of V one already belongs to both, so the intersection is V one. Every sum of a vector of V one and a vector of V two belongs to V two. Conversely, every vector of V two is zero plus itself, so the sum equals V two."
-      },
-      {
-        "type": "text",
-        "text": "If the intersection equals V one, every vector of V one belongs to V two. If the sum equals V two, every vector alpha of V one belongs to V two because alpha equals alpha plus zero. Thus each of the last two conditions gives the first."
+        "latex": "\\begin{aligned} W\\subseteq V_1,\\ W\\subseteq V_2 &\\Longrightarrow W\\subseteq V_1\\cap V_2,\\\\ W\\supseteq V_1,\\ W\\supseteq V_2 &\\Longrightarrow W\\supseteq V_1+V_2.\\end{aligned}"
       },
       {
         "type": "cue",
-        "text": "教材将这两条性质的证明留给读者，这里补全。⊇读“contains”；⊆读“is contained in”。"
+        "text": "⊆ 读“is contained in”，⊇ 读“contains”。两行都从要证的较小集合里任取一个向量，第一行取自 W，第二行取自 V₁+V₂。"
+      },
+      {
+        "type": "heading",
+        "text": "Proof"
+      },
+      {
+        "type": "text",
+        "text": "First, take any vector alpha in W. By the two inclusions, it belongs to both subspaces. This is exactly what it means to belong to their intersection."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\alpha\\in W\\Longrightarrow \\alpha\\in V_1\\ \\text{and}\\ \\alpha\\in V_2\\Longrightarrow \\alpha\\in V_1\\cap V_2."
+      },
+      {
+        "type": "text",
+        "text": "Now suppose W contains both subspaces. Take any vector alpha in their sum. By Definition 8, we can write it as follows."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\alpha=\\alpha_1+\\alpha_2,\\qquad \\alpha_1\\in V_1\\subseteq W,\\quad \\alpha_2\\in V_2\\subseteq W."
+      },
+      {
+        "type": "text",
+        "text": "Both terms belong to W. Since W is closed under addition, their sum also belongs to W."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\alpha_1,\\alpha_2\\in W\\Longrightarrow \\alpha=\\alpha_1+\\alpha_2\\in W.\\qquad V_1+V_2\\subseteq W."
+      },
+      {
+        "type": "statement",
+        "text": "Property 2. The following three conditions are equivalent. First, V one is contained in V two. Second, their intersection equals V one. Third, their sum equals V two."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "(1)\\ V_1\\subseteq V_2,\\qquad (2)\\ V_1\\cap V_2=V_1,\\qquad (3)\\ V_1+V_2=V_2."
+      },
+      {
+        "type": "heading",
+        "text": "Proof"
+      },
+      {
+        "type": "text",
+        "text": "We prove the three implications in a circle. Assume condition one. Every vector in V one also lies in V two, so it lies in the intersection. The reverse inclusion follows from the definition of intersection."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "(1)\\Rightarrow(2)\\colon\\quad V_1\\subseteq V_1\\cap V_2\\subseteq V_1\\quad\\Longrightarrow\\quad V_1\\cap V_2=V_1."
+      },
+      {
+        "type": "text",
+        "text": "Now assume condition two. Then V one is the intersection, so it is contained in V two. Both terms of any sum lie in V two. By closure under addition, the sum lies in V two as well."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\begin{aligned}(2)\\Rightarrow(3)\\colon\\quad &V_1=V_1\\cap V_2\\subseteq V_2,\\\\ &\\alpha_1\\in V_1,\\ \\alpha_2\\in V_2\\Longrightarrow \\alpha_1+\\alpha_2\\in V_2,\\\\ &V_1+V_2\\subseteq V_2.\\end{aligned}"
+      },
+      {
+        "type": "text",
+        "text": "For the reverse inclusion, take any beta in V two. Use the zero vector in V one as the first term."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\beta\\in V_2\\Longrightarrow \\beta=\\underbrace{0}_{\\in V_1}+\\underbrace{\\beta}_{\\in V_2}\\in V_1+V_2.\\qquad V_2\\subseteq V_1+V_2."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "V_1+V_2=V_2."
+      },
+      {
+        "type": "text",
+        "text": "Finally, assume condition three. Take any alpha in V one. This time, use the zero vector in V two as the second term. Then alpha belongs to the sum, which equals V two."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "(3)\\Rightarrow(1)\\colon\\quad \\alpha\\in V_1\\Longrightarrow \\alpha=\\underbrace{\\alpha}_{\\in V_1}+\\underbrace{0}_{\\in V_2}\\in V_1+V_2=V_2."
+      },
+      {
+        "type": "cue",
+        "text": "两次补零都按 V₁、V₂ 的顺序写。要把 β∈V₂ 写成和，左边补零；要把 α∈V₁ 写成和，右边补零。最后一句可读“alpha equals alpha plus zero, so alpha belongs to V two”。"
+      },
+      {
+        "type": "text",
+        "text": "This gives condition one and completes the proof of equivalence."
       }
     ]
   },
