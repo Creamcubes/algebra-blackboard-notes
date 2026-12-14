@@ -13111,45 +13111,108 @@
       {
         "type": "math",
         "text": "",
-        "latex": "\\begin{aligned}(1)\\quad&W=\\bigoplus_{i=1}^{s}V_i;\\\\(2)\\quad&\\alpha_1+\\cdots+\\alpha_s=0,\\ \\alpha_i\\in V_i\\ \\Longrightarrow\\ \\alpha_1=\\cdots=\\alpha_s=0;\\\\(3)\\quad&V_i\\cap\\left(\\sum_{j\\ne i}V_j\\right)=\\{0\\}\\quad(i=1,\\ldots,s);\\\\(4)\\quad&\\dim W=\\sum_{i=1}^{s}\\dim V_i.\\end{aligned}"
+        "latex": "\\begin{aligned}(1)\\quad&W=\\bigoplus_{i=1}^{s}V_i;\\\\(2)\\quad&\\alpha_1+\\cdots+\\alpha_s=0,\\quad\\alpha_i\\in V_i\\\\&\\qquad\\Longrightarrow\\quad\\alpha_1=\\cdots=\\alpha_s=0;\\\\(3)\\quad&V_i\\cap\\left(\\sum_{j\\ne i}V_j\\right)=\\{0\\}\\quad(i=1,\\ldots,s);\\\\(4)\\quad&\\dim W=\\sum_{i=1}^{s}\\dim V_i.\\end{aligned}"
+      },
+      {
+        "type": "cue",
+        "text": "大 ⊕ 读“the direct sum of V i, from i equals one to s”。条件（3）中，Σⱼ≠ᵢVⱼ 读“the sum of all V j with j not equal to i”。"
       },
       {
         "type": "heading",
         "text": "Proof"
       },
       {
-        "type": "text",
-        "text": "As in the two-subspace case, condition one gives condition two by considering zero. Conversely, subtract two decompositions of any vector. The differences belong to the respective subspaces and sum to zero. Condition two makes every difference zero, proving condition one."
+        "type": "heading",
+        "text": "(1) ⇔ (2) · Uniqueness"
       },
       {
         "type": "text",
-        "text": "Assume condition two. Take alpha in the intersection in condition three. Write alpha as a sum of vectors beta j from the other subspaces. Then"
+        "text": "Compare any decomposition of zero with the trivial one."
       },
       {
         "type": "math",
         "text": "",
-        "latex": "\\alpha-\\sum_{j\\ne i}\\beta_j=0,\\qquad\\alpha\\in V_i,\\quad-\\beta_j\\in V_j."
+        "latex": "\\begin{aligned} (1)\\Rightarrow(2)\\quad &0=\\alpha_1+\\cdots+\\alpha_s,\\quad \\alpha_i\\in V_i\\\\ &\\phantom{0}=0+\\cdots+0.\\\\ &\\Longrightarrow\\quad\\alpha_1=\\cdots=\\alpha_s=0. \\end{aligned}"
       },
       {
         "type": "text",
-        "text": "Condition two makes alpha zero, proving condition three. Conversely, in a zero decomposition, each alpha i equals the negative sum of the other components. It lies in the intersection in condition three, so it is zero. This proves condition two."
-      },
-      {
-        "type": "text",
-        "text": "To connect with dimension, choose a basis for each V i and concatenate all these bases. This combined list spans W. Under condition two, any zero linear combination can be grouped into one vector from each V i. Each grouped vector must be zero, and independence of each individual basis then makes all coefficients zero. Thus the combined list is a basis of W."
+        "text": "Conversely, subtract two decompositions of the same vector."
       },
       {
         "type": "math",
         "text": "",
-        "latex": "\\dim W=\\dim V_1+\\cdots+\\dim V_s."
+        "latex": "\\begin{aligned} (2)\\Rightarrow(1)\\quad &\\alpha=\\sum_{i=1}^s\\alpha_i=\\sum_{i=1}^s\\beta_i,\\qquad \\alpha_i,\\beta_i\\in V_i.\\\\ &\\sum_{i=1}^s\\underbrace{(\\alpha_i-\\beta_i)}_{\\in V_i}=0\\\\ &\\overset{(2)}{\\Longrightarrow}\\quad\\alpha_i-\\beta_i=0\\quad(i=1,\\ldots,s)\\\\ &\\Longrightarrow\\quad\\alpha_i=\\beta_i\\quad(i=1,\\ldots,s). \\end{aligned}"
+      },
+      {
+        "type": "heading",
+        "text": "(2) ⇔ (3) · Intersections"
       },
       {
         "type": "text",
-        "text": "Conversely, condition four says that the spanning list just constructed has exactly dimension W vectors. It must be independent: if it were dependent, a maximal independent sublist would have fewer vectors but would still span W, contradicting its dimension. Now express each component of a zero decomposition in its own basis. Independence of the combined list forces every coefficient to be zero, so each component is zero. This proves condition two and completes all equivalences."
+        "text": "Fix any i. Move the terms from the other subspaces to the left."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\begin{aligned} (2)\\Rightarrow(3)\\quad &\\alpha\\in V_i\\cap\\left(\\sum_{j\\ne i}V_j\\right)\\\\ &\\Longrightarrow\\quad\\alpha\\in V_i,\\quad\\alpha=\\sum_{j\\ne i}\\beta_j,\\quad\\beta_j\\in V_j.\\\\ &\\underbrace{\\alpha}_{\\in V_i}+\\sum_{j\\ne i}\\underbrace{(-\\beta_j)}_{\\in V_j}=0 \\quad\\overset{(2)}{\\Longrightarrow}\\quad\\alpha=0.\\\\ &\\therefore\\quad V_i\\cap\\left(\\sum_{j\\ne i}V_j\\right)=\\{0\\}. \\end{aligned}"
+      },
+      {
+        "type": "text",
+        "text": "Conversely, isolate each component of a sum equal to zero."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\begin{aligned} (3)\\Rightarrow(2)\\quad &\\alpha_1+\\cdots+\\alpha_s=0,\\qquad\\alpha_i\\in V_i.\\\\ &\\alpha_i=-\\sum_{j\\ne i}\\alpha_j\\in\\sum_{j\\ne i}V_j\\\\ &\\Longrightarrow\\quad\\alpha_i\\in V_i\\cap\\left(\\sum_{j\\ne i}V_j\\right)\\overset{(3)}{=}\\{0\\}.\\\\ &\\therefore\\quad\\alpha_1=\\cdots=\\alpha_s=0. \\end{aligned}"
       },
       {
         "type": "cue",
-        "text": "教材省略重复证明，这里补全。大⊕读“the direct sum of V i, from i equals one to s”。Σⱼ≠ᵢVⱼ读“the sum of all V j with j not equal to i”。条件3是与其余空间的和相交为零，不能只检查两两交为零。"
+        "text": "以 i=1、s=3 为例，写成 α₁=−α₂−α₃。左边在 V₁，右边在 V₂+V₃，所以要看 V₁ 与 V₂+V₃ 的交。只检查两两交为零还不够。"
+      },
+      {
+        "type": "heading",
+        "text": "(2) ⇔ (4) · Dimension"
+      },
+      {
+        "type": "text",
+        "text": "Choose a basis for each subspace. Join the lists to get a spanning list for W."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\begin{aligned} n_i&=\\dim V_i,\\qquad B_i=(\\varepsilon_{i1},\\ldots,\\varepsilon_{in_i}),\\\\ V_i&=L(B_i),\\qquad B=(B_1,\\ldots,B_s),\\\\ W&=V_1+\\cdots+V_s=L(B),\\\\ |B|&=n_1+\\cdots+n_s=\\sum_{i=1}^s\\dim V_i. \\end{aligned}"
+      },
+      {
+        "type": "cue",
+        "text": "B 表示依次拼接的向量组，重复出现的向量也要计数。|B| 读“the number of vectors in B”。εᵢⱼ 读“epsilon sub i j”。"
+      },
+      {
+        "type": "text",
+        "text": "Group the terms by subspace. Apply condition two, then use the independence of each basis."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\begin{aligned} (2)\\Rightarrow(4)\\quad &0=\\sum_{i=1}^s\\underbrace{\\left(\\sum_{j=1}^{n_i}k_{ij}\\varepsilon_{ij}\\right)}_{\\alpha_i\\,\\in\\, V_i} =\\alpha_1+\\cdots+\\alpha_s\\\\ &\\overset{(2)}{\\Longrightarrow}\\quad \\sum_{j=1}^{n_i}k_{ij}\\varepsilon_{ij}=0\\quad (i=1,\\ldots,s)\\\\ &\\Longrightarrow\\quad k_{ij}=0\\quad\\text{for all }i,j. \\end{aligned}"
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\begin{aligned} &B\\text{ is linearly independent},\\quad L(B)=W\\\\ &\\Longrightarrow\\quad B\\text{ is a basis of }W\\\\ &\\Longrightarrow\\quad \\dim W=|B|=\\sum_{i=1}^{s}\\dim V_i. \\end{aligned}"
+      },
+      {
+        "type": "text",
+        "text": "Conversely, the list spans W and its length equals the dimension of W. So it is a basis. Expand each component in its own basis."
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\begin{aligned} (4)\\Rightarrow(2)\\quad &|B|=\\sum_{i=1}^s\\dim V_i\\overset{(4)}{=}\\dim W,\\qquad L(B)=W\\\\ &\\Longrightarrow\\quad B\\text{ is a basis of }W. \\end{aligned}"
+      },
+      {
+        "type": "math",
+        "text": "",
+        "latex": "\\begin{aligned} &\\alpha_1+\\cdots+\\alpha_s=0,\\qquad \\alpha_i=\\sum_{j=1}^{n_i}k_{ij}\\varepsilon_{ij}\\in V_i\\\\ &\\Longrightarrow\\quad \\sum_{i=1}^{s}\\sum_{j=1}^{n_i}k_{ij}\\varepsilon_{ij}=0\\\\ &\\overset{B\\ \\text{independent}}{\\Longrightarrow}\\quad k_{ij}=0\\quad\\text{for all }i,j\\\\ &\\Longrightarrow\\quad\\alpha_1=\\cdots=\\alpha_s=0.\\quad\\square \\end{aligned}"
       }
     ]
   },
